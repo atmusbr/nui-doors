@@ -6,6 +6,7 @@ import Input from "@components/Input.vue";
 import Dialog from "@components/Dialog.vue";
 import Toasts from "@components/Toasts.vue";
 import SearchInput from "@components/SearchInput.vue";
+import ActionButton from "@components/ActionButton.vue";
 import CheckSmall from "@icons/CheckSmall.vue";
 import Creative from "@icons/Creative.vue";
 import Door from "@icons/Door.vue";
@@ -294,6 +295,7 @@ useNuiEvent("Open", (payload) => {
   if (payload.Defaults) defaults.value = payload.Defaults;
   if (payload.MaxLeaves) maxLeaves.value = payload.MaxLeaves;
   if (payload.Form) setForm(payload.Form);
+  else if (doors.value.length) setForm(doors.value[0]);
   else cancel();
   isOpen.value = true;
 });
@@ -478,7 +480,7 @@ onMounted(() =>
             @click="setForm()"
           >
             <Plus class="size-4 min-w-4" />
-            <span>Criar nova porta</span>
+            <span>Adicionar</span>
           </button>
         </div>
 
@@ -685,7 +687,7 @@ onMounted(() =>
                     <button
                       type="button"
                       :class="[
-                        'py-2 px-4 rounded-md text-sm font-bold ring-1 transition-colors disabled:pointer-events-none disabled:opacity-0',
+                        'py-2 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors disabled:pointer-events-none disabled:opacity-0',
                         theme.grayscale
                           ? 'text-white bg-white/10 ring-white/20 hover:bg-white hover:text-from'
                           : 'text-main bg-main/10 ring-main/20 hover:bg-main hover:text-mainText',
@@ -693,17 +695,14 @@ onMounted(() =>
                       :disabled="form.Leaves.length >= maxLeaves"
                       @click="selectDoor"
                     >
-                      {{
-                        form.Leaves.length
-                          ? "Adicionar porta"
-                          : "Selecionar porta"
-                      }}
+                      <Location class="size-4 min-w-4" />
+                      <span>{{ form.Leaves.length ? "Adicionar porta" : "Selecionar porta" }}</span>
                     </button>
                   </div>
 
                   <div
                     v-if="form.Leaves.length"
-                    class="grid grid-cols-2 gap-2"
+                    class="grid grid-cols-3 gap-2"
                   >
                     <div
                       v-for="(leaf, index) in form.Leaves"
@@ -730,14 +729,11 @@ onMounted(() =>
                           {{ Number(leaf.Coords.z).toFixed(2) }}
                         </p>
                       </div>
-                      <button
-                        v-tooltip="'Remover'"
-                        type="button"
-                        class="ml-auto text-white/40 transition-colors hover:text-red-500"
+                      <ActionButton
+                        type="destroy"
+                        class="ml-auto"
                         @click="form.Leaves.splice(index, 1)"
-                      >
-                        <Trash class="size-4" />
-                      </button>
+                      />
                     </div>
                   </div>
                 </div>
@@ -753,23 +749,17 @@ onMounted(() =>
                         placeholder="Buscar por nome ou passaporte..."
                       />
                     </div>
-                    <button
-                      v-tooltip="'Adicionar usuário'"
-                      type="button"
-                      :class="[
-                        'size-10 min-w-10 rounded-md flex items-center justify-center transition-colors',
-                        theme.grayscale
-                          ? 'bg-white text-from hover:bg-neutral-300'
-                          : 'bg-main text-mainText hover:bg-mainHover',
-                      ]"
+                    <ActionButton
+                      type="primary"
+                      size="md"
+                      :icon="Plus"
+                      tooltip="Adicionar usuário"
                       @click="openAddUser"
-                    >
-                      <Plus class="size-4 min-w-4" />
-                    </button>
+                    />
                   </div>
                   <div
                     v-if="filteredPassports.length"
-                    class="flex-1 grid grid-cols-2 auto-rows-min gap-2"
+                    class="flex-1 grid grid-cols-3 auto-rows-min gap-2"
                   >
                     <div
                       v-for="user in filteredPassports"
@@ -794,18 +784,15 @@ onMounted(() =>
                           {{ user.Passport }}
                         </p>
                       </div>
-                      <button
-                        v-tooltip="'Remover'"
-                        type="button"
-                        class="ml-auto text-white/40 transition-colors hover:text-red-500"
+                      <ActionButton
+                        type="destroy"
+                        class="ml-auto"
                         @click="
                           form.Passports = form.Passports.filter(
                             (item) => item.Passport !== user.Passport,
                           )
                         "
-                      >
-                        <Trash class="size-4" />
-                      </button>
+                      />
                     </div>
                   </div>
                   <Empty
@@ -896,7 +883,7 @@ onMounted(() =>
                     @click="showDelete = true"
                   >
                     <Trash class="size-4 min-w-4" />
-                    <span>Excluir porta</span>
+                    <span>Excluir</span>
                   </button>
                   <button
                     v-if="form.Id"
@@ -932,7 +919,7 @@ onMounted(() =>
                     :disabled="saving"
                     @click="save"
                   >
-                    {{ saving ? "Salvando" : "Salvar porta" }}
+                    {{ saving ? "Salvando" : "Salvar" }}
                   </button>
                 </div>
               </div>
@@ -953,7 +940,7 @@ onMounted(() =>
                   @click="setForm()"
                 >
                   <Plus class="size-4 min-w-4" />
-                  <span>Criar nova porta</span>
+                  <span>Adicionar</span>
                 </button>
               </Empty>
             </div>
@@ -966,7 +953,7 @@ onMounted(() =>
       :show="showDelete"
       title="Excluir porta"
       :icon="Trash"
-      confirm-text="Excluir porta"
+      confirm-text="Excluir"
       @close="showDelete = false"
       @confirm="removeDoor"
     >

@@ -4,7 +4,7 @@ export default {
     "./index.html",
     "./src/App.vue",
     "./src/main.js",
-    "./src/components/{Container,Dialog,Empty,Input,SearchInput,Toasts}.vue",
+    "./src/components/{ActionButton,Container,Dialog,Empty,Input,SearchInput,Toasts}.vue",
     "./src/icons/{Check,CheckSmall,Close,Creative,Door,Location,NoSignal,Plus,Search,Spinner,Trash,Warning}.vue",
     "./src/directives/tooltip.js",
   ],

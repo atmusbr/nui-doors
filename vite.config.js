@@ -1,8 +1,13 @@
 import { fileURLToPath, URL } from "node:url";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+
+// Mesmo padrão de garages/crafting/chest/lscustoms: se `../web` já existe (repo
+// completo do FiveM), o build vai direto pra lá; senão cai em `dist` (ambiente
+// isolado, ex.: só o web-src fora do repo).
+const isFiveM = existsSync(fileURLToPath(new URL("../web", import.meta.url)));
 
 function cssParity() {
   const normalize = (source) => {
@@ -71,7 +76,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: "dist",
+    outDir: isFiveM ? "../web" : "dist",
     emptyOutDir: true,
     assetsInlineLimit: 0,
     cssCodeSplit: false,
