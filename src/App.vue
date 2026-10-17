@@ -8,7 +8,7 @@ import Toasts from "@components/Toasts.vue";
 import SearchInput from "@components/SearchInput.vue";
 import ActionButton from "@components/ActionButton.vue";
 import CheckSmall from "@icons/CheckSmall.vue";
-import Creative from "@icons/Creative.vue";
+import Scribble from "@icons/Scribble.vue";
 import Door from "@icons/Door.vue";
 import Location from "@icons/Location.vue";
 import Plus from "@icons/Plus.vue";
@@ -339,86 +339,63 @@ onMounted(() =>
 <template>
   <div class="size-full flex items-center justify-center">
     <Transition name="fade">
-      <div
-        v-if="isOpen"
-        class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
-      >
+      <div v-if="isOpen" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
-          <Creative
-            :class="[
-              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
+          <Scribble :class="[
+            'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
         </div>
       </div>
     </Transition>
 
     <Transition name="zoom">
-      <div
-        v-if="isOpen"
-        class="relative w-[87rem] h-[51rem] rounded-2xl p-10 flex items-stretch gap-10 bg-from/90 ring-1 ring-white/10"
-      >
+      <div v-if="isOpen"
+        class="relative w-[87rem] h-[51rem] rounded-2xl p-10 flex items-stretch gap-10 bg-from/90 ring-1 ring-white/10">
         <div class="w-80 min-w-80 flex flex-col gap-4">
           <div class="flex items-center gap-4">
-            <div
-              :class="[
-                'size-11 min-w-11 rounded-lg flex items-center justify-center ring-1',
-                theme.grayscale
-                  ? 'bg-white/10 text-white ring-white/20'
-                  : 'bg-main/10 text-main ring-main/20',
-              ]"
-            >
+            <div :class="[
+              'size-11 min-w-11 rounded-lg flex items-center justify-center ring-1',
+              theme.grayscale
+                ? 'bg-white/10 text-white ring-white/20'
+                : 'bg-main/10 text-main ring-main/20',
+            ]">
               <Door class="size-5" />
             </div>
             <div>
@@ -430,29 +407,17 @@ onMounted(() =>
           </div>
 
           <SearchInput v-model="doorSearch" />
-          <div
-            v-bind="containerProps"
-            class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide"
-          >
-            <Empty
-              v-if="filteredDoors.length === 0"
-              text="Tente outra busca ou crie uma nova."
-            />
+          <div v-bind="containerProps" class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide">
+            <Empty v-if="filteredDoors.length === 0" text="Tente outra busca ou crie uma nova." />
             <div v-else v-bind="wrapperProps" class="space-y-2">
-              <button
-                v-for="{ data: door } in virtualDoors"
-                :key="door.Id"
-                :class="[
-                  'w-full flex items-center gap-2 py-3 px-4 rounded-md text-left ring-1 transition',
-                  selectedId === door.Id
-                    ? theme.grayscale
-                      ? 'bg-white text-from'
-                      : 'bg-main text-mainText'
-                    : 'bg-white/5 ring-white/10 hover:bg-white/10',
-                ]"
-                :disabled="selectedId === door.Id"
-                @click="setForm(door)"
-              >
+              <button v-for="{ data: door } in virtualDoors" :key="door.Id" :class="[
+                'w-full flex items-center gap-2 py-3 px-4 rounded-md text-left ring-1 transition',
+                selectedId === door.Id
+                  ? theme.grayscale
+                    ? 'bg-white text-from'
+                    : 'bg-main text-mainText'
+                  : 'bg-white/5 ring-white/10 hover:bg-white/10',
+              ]" :disabled="selectedId === door.Id" @click="setForm(door)">
                 <span class="min-w-0 flex flex-col gap-0.5">
                   <p class="truncate">{{ door.Name }}</p>
                   <p class="text-xs opacity-50">
@@ -461,24 +426,19 @@ onMounted(() =>
                     {{ door.Leaves.length === 1 ? "porta" : "portas" }}
                   </p>
                 </span>
-                <span
-                  :class="[
-                    'ml-auto size-2 min-w-2 rounded-full text-xs font-bold uppercase tracking-wide',
-                    door.Locked ? 'bg-red-500' : 'bg-green-500',
-                  ]"
-                />
+                <span :class="[
+                  'ml-auto size-2 min-w-2 rounded-full text-xs font-bold uppercase tracking-wide',
+                  door.Locked ? 'bg-red-500' : 'bg-green-500',
+                ]" />
               </button>
             </div>
           </div>
-          <button
-            :class="[
-              'w-full rounded-md flex items-center justify-center gap-2 transition-colors text-sm font-bold p-3',
-              theme.grayscale
-                ? 'bg-white text-from hover:bg-neutral-300'
-                : 'bg-main text-mainText hover:bg-mainHover',
-            ]"
-            @click="setForm()"
-          >
+          <button :class="[
+            'w-full rounded-md flex items-center justify-center gap-2 transition-colors text-sm font-bold p-3',
+            theme.grayscale
+              ? 'bg-white text-from hover:bg-neutral-300'
+              : 'bg-main text-mainText hover:bg-mainHover',
+          ]" @click="setForm()">
             <Plus class="size-4 min-w-4" />
             <span>Adicionar</span>
           </button>
@@ -486,19 +446,13 @@ onMounted(() =>
 
         <section class="flex-1 flex flex-col overflow-hidden">
           <Transition name="fade-fast" mode="out-in">
-            <div
-              v-if="editing"
-              :key="formKey"
-              class="stagger flex-1 flex flex-col gap-4 overflow-hidden"
-            >
+            <div v-if="editing" :key="formKey" class="stagger flex-1 flex flex-col gap-4 overflow-hidden">
               <div class="flex items-start justify-between gap-4">
                 <div class="space-y-1">
-                  <span
-                    :class="[
-                      'text-xs uppercase tracking-widest font-bold',
-                      theme.grayscale ? 'text-white/40' : 'text-main',
-                    ]"
-                  >
+                  <span :class="[
+                    'text-xs uppercase tracking-widest font-bold',
+                    theme.grayscale ? 'text-white/40' : 'text-main',
+                  ]">
                     {{
                       form.Id
                         ? `PORTA #${String(form.Id).padStart(3, "0")}`
@@ -516,111 +470,71 @@ onMounted(() =>
                     }}
                   </p>
                 </div>
-                <span
-                  v-if="form.Id"
-                  :class="[
-                    'flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wide ring-1',
-                    form.Locked
-                      ? 'text-red-500 bg-red-500/10 ring-red-500/20'
-                      : 'text-green-500 bg-green-500/10 ring-green-500/20',
-                  ]"
-                >
+                <span v-if="form.Id" :class="[
+                  'flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wide ring-1',
+                  form.Locked
+                    ? 'text-red-500 bg-red-500/10 ring-red-500/20'
+                    : 'text-green-500 bg-green-500/10 ring-green-500/20',
+                ]">
                   <i class="size-1.5 rounded-full bg-current" />
                   {{ form.Locked ? "Trancada" : "Destrancada" }}
                 </span>
               </div>
 
               <nav class="flex-none flex gap-6 border-b border-white/5">
-                <button
-                  v-for="tab in tabs"
-                  :key="tab.key"
-                  :class="[
-                    'relative flex items-center gap-2 py-3 text-sm font-bold transition-colors',
-                    activeTab === tab.key
-                      ? 'text-white'
-                      : 'text-white/40 hover:text-white/70',
-                  ]"
-                  @click="activeTab = tab.key"
-                >
+                <button v-for="tab in tabs" :key="tab.key" :class="[
+                  'relative flex items-center gap-2 py-3 text-sm font-bold transition-colors',
+                  activeTab === tab.key
+                    ? 'text-white'
+                    : 'text-white/40 hover:text-white/70',
+                ]" @click="activeTab = tab.key">
                   {{ tab.label }}
-                  <b
-                    v-if="tab.count !== undefined"
-                    class="min-w-5 px-1.5 py-0.5 rounded-full bg-white/5 text-xs text-white/50"
-                  >
+                  <b v-if="tab.count !== undefined"
+                    class="min-w-5 px-1.5 py-0.5 rounded-full bg-white/5 text-xs text-white/50">
                     {{ tab.count }}
                   </b>
-                  <span
-                    v-if="activeTab === tab.key"
-                    :class="[
-                      'absolute left-0 right-0 -bottom-px h-0.5',
-                      theme.grayscale ? 'bg-white' : 'bg-main',
-                    ]"
-                  />
+                  <span v-if="activeTab === tab.key" :class="[
+                    'absolute left-0 right-0 -bottom-px h-0.5',
+                    theme.grayscale ? 'bg-white' : 'bg-main',
+                  ]" />
                 </button>
               </nav>
 
               <div class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide">
                 <div v-if="activeTab === 'general'" class="stagger space-y-6">
-                  <Input
-                    v-model="form.Name"
-                    label="Nome da porta"
-                    :max="80"
-                    placeholder="Ex.: Entrada da delegacia"
-                  />
+                  <Input v-model="form.Name" label="Nome da porta" :max="80" placeholder="Ex.: Entrada da delegacia" />
                   <div class="space-y-2">
                     <div class="relative">
-                      <Input
-                        v-model="form.Password"
-                        :label="
-                          form.HasPassword && !form.RemovePassword
-                            ? 'Senha atual mantida — digite para alterar'
-                            : 'Defina uma senha'
-                        "
-                        placeholder="· · · · · · · ·"
-                        :type="showPassword ? 'text' : 'password'"
-                        :disabled="form.RemovePassword"
-                        :max="64"
-                      />
-                      <button
-                        type="button"
-                        :class="[
-                          'absolute top-3 right-4 text-xs font-bold',
-                          theme.grayscale ? 'text-white' : 'text-main',
-                        ]"
-                        @click="showPassword = !showPassword"
-                      >
+                      <Input v-model="form.Password" :label="form.HasPassword && !form.RemovePassword
+                          ? 'Senha atual mantida — digite para alterar'
+                          : 'Defina uma senha'
+                        " placeholder="· · · · · · · ·" :type="showPassword ? 'text' : 'password'"
+                        :disabled="form.RemovePassword" :max="64" />
+                      <button type="button" :class="[
+                        'absolute top-3 right-4 text-xs font-bold',
+                        theme.grayscale ? 'text-white' : 'text-main',
+                      ]" @click="showPassword = !showPassword">
                         {{ showPassword ? "Ocultar" : "Exibir" }}
                       </button>
                     </div>
-                    <small
-                      v-if="form.HasPassword && !form.Password"
-                      class="text-white/40 text-xs"
-                    >
+                    <small v-if="form.HasPassword && !form.Password" class="text-white/40 text-xs">
                       Senha antiga protegida por hash. Redefina-a para permitir a
                       visualização.
                     </small>
-                    <div
-                      v-if="form.HasPassword"
-                      class="flex items-center gap-3"
-                    >
+                    <div v-if="form.HasPassword" class="flex items-center gap-3">
                       <template v-if="form.RemovePassword">
                         <span class="text-xs text-amber-400">
                           A senha será excluída ao salvar.
                         </span>
-                        <button
-                          type="button"
+                        <button type="button"
                           class="py-1.5 px-3 rounded-md text-xs ring-1 font-bold transition text-white/50 bg-white/5 ring-white/10 hover:bg-white/10 hover:text-white/75"
-                          @click="form.RemovePassword = false"
-                        >
+                          @click="form.RemovePassword = false">
                           Desfazer
                         </button>
                       </template>
-                      <button
-                        v-else
-                        type="button"
+                      <button v-else type="button"
                         class="py-2 px-3 rounded-md flex items-center gap-2 text-xs font-bold text-red-500 bg-red-500/10 ring-1 ring-red-500/20 hover:bg-red-500 hover:text-white transition-colors"
-                        @click="removePassword"
-                      >
+                        @click="removePassword">
                         <Trash class="size-3.5 min-w-3.5" />
                         <span>Excluir senha</span>
                       </button>
@@ -628,46 +542,29 @@ onMounted(() =>
                   </div>
 
                   <div class="grid grid-cols-3 gap-3">
-                    <Input
-                      v-model="form.AutoLock"
-                      :label="`Autotrancar (máx ${limits.AutoLock}s)`"
-                      maska="0,0"
-                      number
-                    />
-                    <Input
-                      v-model="form.InteractionDistance"
-                      :label="`Interação (máx ${limits.InteractionDistance})`"
-                      maska="0,0"
-                      number
-                    />
-                    <Input
-                      v-model="form.ViewDistance"
-                      :label="`Visualização (máx ${limits.ViewDistance})`"
-                      maska="0,0"
-                      number
-                    />
+                    <Input v-model="form.AutoLock" :label="`Autotrancar (máx ${limits.AutoLock}s)`" maska="0,0"
+                      number />
+                    <Input v-model="form.InteractionDistance" :label="`Interação (máx ${limits.InteractionDistance})`"
+                      maska="0,0" number />
+                    <Input v-model="form.ViewDistance" :label="`Visualização (máx ${limits.ViewDistance})`" maska="0,0"
+                      number />
                   </div>
 
                   <div
                     class="flex items-center gap-3 py-3 px-5 rounded-md ring-1 ring-white/5 bg-white/5 cursor-pointer"
-                    @click="form.HideLabel = !form.HideLabel"
-                  >
-                    <div
-                      :class="[
-                        'size-6 min-w-6 flex items-center justify-center ring-1 rounded-md transition',
-                        form.HideLabel
-                          ? theme.grayscale
-                            ? 'bg-white text-from'
-                            : 'bg-main text-mainText'
-                          : 'ring-white/10 bg-white/5',
-                      ]"
-                    >
-                      <CheckSmall
-                        :class="[
-                          'size-3.5 transition-opacity',
-                          { 'opacity-0': !form.HideLabel },
-                        ]"
-                      />
+                    @click="form.HideLabel = !form.HideLabel">
+                    <div :class="[
+                      'size-6 min-w-6 flex items-center justify-center ring-1 rounded-md transition',
+                      form.HideLabel
+                        ? theme.grayscale
+                          ? 'bg-white text-from'
+                          : 'bg-main text-mainText'
+                        : 'ring-white/10 bg-white/5',
+                    ]">
+                      <CheckSmall :class="[
+                        'size-3.5 transition-opacity',
+                        { 'opacity-0': !form.HideLabel },
+                      ]" />
                     </div>
                     <span class="flex flex-col gap-0.5">
                       <strong class="text-sm text-white/70">
@@ -680,43 +577,28 @@ onMounted(() =>
                     </span>
                   </div>
 
-                  <div
-                    class="flex items-end justify-between gap-4 border-b border-white/10 pb-2"
-                  >
+                  <div class="flex items-end justify-between gap-4 border-b border-white/10 pb-2">
                     <p class="text-lg font-semibold text-white/50">Portas</p>
-                    <button
-                      type="button"
-                      :class="[
-                        'py-2 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors disabled:pointer-events-none disabled:opacity-0',
-                        theme.grayscale
-                          ? 'text-white bg-white/10 ring-white/20 hover:bg-white hover:text-from'
-                          : 'text-main bg-main/10 ring-main/20 hover:bg-main hover:text-mainText',
-                      ]"
-                      :disabled="form.Leaves.length >= maxLeaves"
-                      @click="selectDoor"
-                    >
+                    <button type="button" :class="[
+                      'py-2 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors disabled:pointer-events-none disabled:opacity-0',
+                      theme.grayscale
+                        ? 'text-white bg-white/10 ring-white/20 hover:bg-white hover:text-from'
+                        : 'text-main bg-main/10 ring-main/20 hover:bg-main hover:text-mainText',
+                    ]" :disabled="form.Leaves.length >= maxLeaves" @click="selectDoor">
                       <Location class="size-4 min-w-4" />
                       <span>{{ form.Leaves.length ? "Adicionar porta" : "Selecionar porta" }}</span>
                     </button>
                   </div>
 
-                  <div
-                    v-if="form.Leaves.length"
-                    class="grid grid-cols-3 gap-2"
-                  >
-                    <div
-                      v-for="(leaf, index) in form.Leaves"
-                      :key="`${leaf.Model}-${index}`"
-                      class="flex items-center gap-2 py-3 px-5 rounded-md ring-1 ring-white/5 bg-white/5"
-                    >
-                      <span
-                        :class="[
-                          'size-6 min-w-6 rounded flex items-center justify-center text-xs font-extrabold',
-                          theme.grayscale
-                            ? 'text-white bg-white/10'
-                            : 'text-main bg-main/10',
-                        ]"
-                      >
+                  <div v-if="form.Leaves.length" class="grid grid-cols-3 gap-2">
+                    <div v-for="(leaf, index) in form.Leaves" :key="`${leaf.Model}-${index}`"
+                      class="flex items-center gap-2 py-3 px-5 rounded-md ring-1 ring-white/5 bg-white/5">
+                      <span :class="[
+                        'size-6 min-w-6 rounded flex items-center justify-center text-xs font-extrabold',
+                        theme.grayscale
+                          ? 'text-white bg-white/10'
+                          : 'text-main bg-main/10',
+                      ]">
                         {{ index + 1 }}
                       </span>
                       <div class="min-w-0">
@@ -729,51 +611,28 @@ onMounted(() =>
                           {{ Number(leaf.Coords.z).toFixed(2) }}
                         </p>
                       </div>
-                      <ActionButton
-                        type="destroy"
-                        class="ml-auto"
-                        @click="form.Leaves.splice(index, 1)"
-                      />
+                      <ActionButton type="destroy" class="ml-auto" @click="form.Leaves.splice(index, 1)" />
                     </div>
                   </div>
                 </div>
 
-                <div
-                  v-else-if="activeTab === 'passports'"
-                  class="stagger flex flex-col gap-5 size-full"
-                >
+                <div v-else-if="activeTab === 'passports'" class="stagger flex flex-col gap-5 size-full">
                   <div class="w-full flex items-center gap-2">
                     <div class="flex-1">
-                      <SearchInput
-                        v-model="passportSearch"
-                        placeholder="Buscar por nome ou passaporte..."
-                      />
+                      <SearchInput v-model="passportSearch" placeholder="Buscar por nome ou passaporte..." />
                     </div>
-                    <ActionButton
-                      type="primary"
-                      size="md"
-                      :icon="Plus"
-                      tooltip="Adicionar usuário"
-                      @click="openAddUser"
-                    />
+                    <ActionButton type="primary" size="md" :icon="Plus" tooltip="Adicionar usuário"
+                      @click="openAddUser" />
                   </div>
-                  <div
-                    v-if="filteredPassports.length"
-                    class="flex-1 grid grid-cols-3 auto-rows-min gap-2"
-                  >
-                    <div
-                      v-for="user in filteredPassports"
-                      :key="user.Passport"
-                      class="flex items-center gap-2 py-3 px-5 rounded-md ring-1 ring-white/5 bg-white/5"
-                    >
-                      <span
-                        :class="[
-                          'size-6 min-w-6 rounded flex items-center justify-center text-xs font-extrabold',
-                          theme.grayscale
-                            ? 'text-white bg-white/10'
-                            : 'text-main bg-main/10',
-                        ]"
-                      >
+                  <div v-if="filteredPassports.length" class="flex-1 grid grid-cols-3 auto-rows-min gap-2">
+                    <div v-for="user in filteredPassports" :key="user.Passport"
+                      class="flex items-center gap-2 py-3 px-5 rounded-md ring-1 ring-white/5 bg-white/5">
+                      <span :class="[
+                        'size-6 min-w-6 rounded flex items-center justify-center text-xs font-extrabold',
+                        theme.grayscale
+                          ? 'text-white bg-white/10'
+                          : 'text-main bg-main/10',
+                      ]">
                         #
                       </span>
                       <div class="min-w-0">
@@ -784,57 +643,38 @@ onMounted(() =>
                           {{ user.Passport }}
                         </p>
                       </div>
-                      <ActionButton
-                        type="destroy"
-                        class="ml-auto"
-                        @click="
-                          form.Passports = form.Passports.filter(
-                            (item) => item.Passport !== user.Passport,
-                          )
-                        "
-                      />
+                      <ActionButton type="destroy" class="ml-auto" @click="
+                        form.Passports = form.Passports.filter(
+                          (item) => item.Passport !== user.Passport,
+                        )
+                        " />
                     </div>
                   </div>
-                  <Empty
-                    v-else
-                    class="flex-1"
-                    :text="
-                      form.Passports.length
-                        ? 'Nenhum usuário encontrado na busca.'
-                        : 'O acesso ainda pode ser concedido por grupo ou senha.'
-                    "
-                  />
+                  <Empty v-else class="flex-1" :text="form.Passports.length
+                      ? 'Nenhum usuário encontrado na busca.'
+                      : 'O acesso ainda pode ser concedido por grupo ou senha.'
+                    " />
                 </div>
 
                 <div v-else class="stagger space-y-5">
-                  <SearchInput
-                    v-model="groupSearch"
-                    placeholder="Buscar grupo..."
-                  />
+                  <SearchInput v-model="groupSearch" placeholder="Buscar grupo..." />
                   <div class="grid grid-cols-3 gap-2">
-                    <div
-                      v-for="group in filteredGroups"
-                      :key="group"
-                      :class="[
-                        'flex items-center gap-2.5 py-3 px-5 rounded-md ring-1 cursor-pointer transition-colors',
+                    <div v-for="group in filteredGroups" :key="group" :class="[
+                      'flex items-center gap-2.5 py-3 px-5 rounded-md ring-1 cursor-pointer transition-colors',
+                      form.Groups.includes(group)
+                        ? theme.grayscale
+                          ? 'ring-white/25 bg-white/10'
+                          : 'ring-main/25 bg-main/5'
+                        : 'ring-white/5 bg-white/5 hover:bg-white/10',
+                    ]" @click="toggleGroup(group)">
+                      <span :class="[
+                        'size-7 min-w-7 rounded flex items-center justify-center text-xs font-extrabold',
                         form.Groups.includes(group)
                           ? theme.grayscale
-                            ? 'ring-white/25 bg-white/10'
-                            : 'ring-main/25 bg-main/5'
-                          : 'ring-white/5 bg-white/5 hover:bg-white/10',
-                      ]"
-                      @click="toggleGroup(group)"
-                    >
-                      <span
-                        :class="[
-                          'size-7 min-w-7 rounded flex items-center justify-center text-xs font-extrabold',
-                          form.Groups.includes(group)
-                            ? theme.grayscale
-                              ? 'text-white bg-white/10'
-                              : 'text-main bg-main/10'
-                            : 'text-white/50 bg-white/5',
-                        ]"
-                      >
+                            ? 'text-white bg-white/10'
+                            : 'text-main bg-main/10'
+                          : 'text-white/50 bg-white/5',
+                      ]">
                         {{
                           groupName(group)
                             .split(/\s+/)
@@ -852,22 +692,18 @@ onMounted(() =>
                           {{ group }}
                         </small>
                       </span>
-                      <div
-                        :class="[
-                          'ml-auto size-5 min-w-5 flex items-center justify-center ring-1 rounded-md transition',
-                          form.Groups.includes(group)
-                            ? theme.grayscale
-                              ? 'bg-white text-from'
-                              : 'bg-main text-mainText'
-                            : 'ring-white/10 bg-white/5',
-                        ]"
-                      >
-                        <CheckSmall
-                          :class="[
-                            'size-3.5 transition-opacity',
-                            { 'opacity-0': !form.Groups.includes(group) },
-                          ]"
-                        />
+                      <div :class="[
+                        'ml-auto size-5 min-w-5 flex items-center justify-center ring-1 rounded-md transition',
+                        form.Groups.includes(group)
+                          ? theme.grayscale
+                            ? 'bg-white text-from'
+                            : 'bg-main text-mainText'
+                          : 'ring-white/10 bg-white/5',
+                      ]">
+                        <CheckSmall :class="[
+                          'size-3.5 transition-opacity',
+                          { 'opacity-0': !form.Groups.includes(group) },
+                        ]" />
                       </div>
                     </div>
                   </div>
@@ -876,49 +712,34 @@ onMounted(() =>
 
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <button
-                    v-if="form.Id"
-                    type="button"
+                  <button v-if="form.Id" type="button"
                     class="py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold text-red-500 bg-red-500/10 ring-1 ring-red-500/20 hover:bg-red-500 hover:text-white transition-colors"
-                    @click="showDelete = true"
-                  >
+                    @click="showDelete = true">
                     <Trash class="size-4 min-w-4" />
                     <span>Excluir</span>
                   </button>
-                  <button
-                    v-if="form.Id"
-                    type="button"
-                    :class="[
-                      'py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors',
-                      theme.grayscale
-                        ? 'text-white bg-white/10 ring-white/20 hover:bg-white hover:text-from'
-                        : 'text-main bg-main/10 ring-main/20 hover:bg-main hover:text-mainText',
-                    ]"
-                    @click="goToDoor"
-                  >
+                  <button v-if="form.Id" type="button" :class="[
+                    'py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors',
+                    theme.grayscale
+                      ? 'text-white bg-white/10 ring-white/20 hover:bg-white hover:text-from'
+                      : 'text-main bg-main/10 ring-main/20 hover:bg-main hover:text-mainText',
+                  ]" @click="goToDoor">
                     <Location class="size-4 min-w-4" />
                     <span>Ir até o local</span>
                   </button>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button
-                    type="button"
+                  <button type="button"
                     class="py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold ring-1 transition-colors text-white/50 bg-white/5 ring-white/10 hover:bg-white/10 hover:text-white/75"
-                    @click="cancel"
-                  >
+                    @click="cancel">
                     Cancelar
                   </button>
-                  <button
-                    type="button"
-                    :class="[
-                      'py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold transition disabled:opacity-50',
-                      theme.grayscale
-                        ? 'bg-white text-from hover:bg-neutral-300'
-                        : 'bg-main text-mainText hover:bg-mainHover',
-                    ]"
-                    :disabled="saving"
-                    @click="save"
-                  >
+                  <button type="button" :class="[
+                    'py-3 px-4 rounded-md flex items-center gap-2 text-sm font-bold transition disabled:opacity-50',
+                    theme.grayscale
+                      ? 'bg-white text-from hover:bg-neutral-300'
+                      : 'bg-main text-mainText hover:bg-mainHover',
+                  ]" :disabled="saving" @click="save">
                     {{ saving ? "Salvando" : "Salvar" }}
                   </button>
                 </div>
@@ -926,19 +747,13 @@ onMounted(() =>
             </div>
 
             <div v-else class="flex-1">
-              <Empty
-                class="stagger"
-                text="Selecione uma porta na lista para editar ou crie uma nova configuração."
-              >
-                <button
-                  :class="[
-                    'rounded-md flex items-center justify-center gap-2 transition-colors text-sm font-bold py-2 px-4',
-                    theme.grayscale
-                      ? 'bg-white text-from hover:bg-neutral-300'
-                      : 'bg-main text-mainText hover:bg-mainHover',
-                  ]"
-                  @click="setForm()"
-                >
+              <Empty class="stagger" text="Selecione uma porta na lista para editar ou crie uma nova configuração.">
+                <button :class="[
+                  'rounded-md flex items-center justify-center gap-2 transition-colors text-sm font-bold py-2 px-4',
+                  theme.grayscale
+                    ? 'bg-white text-from hover:bg-neutral-300'
+                    : 'bg-main text-mainText hover:bg-mainHover',
+                ]" @click="setForm()">
                   <Plus class="size-4 min-w-4" />
                   <span>Adicionar</span>
                 </button>
@@ -949,40 +764,22 @@ onMounted(() =>
       </div>
     </Transition>
 
-    <Dialog
-      :show="showDelete"
-      title="Excluir porta"
-      :icon="Trash"
-      confirm-text="Excluir"
-      @close="showDelete = false"
-      @confirm="removeDoor"
-    >
+    <Dialog :show="showDelete" title="Excluir porta" :icon="Trash" confirm-text="Excluir" @close="showDelete = false"
+      @confirm="removeDoor">
       <p class="text-sm text-white/60 text-center">
         Excluir “{{ form.Name }}”? A porta deixará de ser controlada
         imediatamente. Essa ação não pode ser desfeita.
       </p>
     </Dialog>
 
-    <Dialog
-      :show="showAddUser"
-      title="Adicionar usuário"
-      :icon="Plus"
-      confirm-text="Adicionar"
-      :loading="addingUser"
-      @close="showAddUser = false"
-      @confirm="addUser"
-    >
+    <Dialog :show="showAddUser" title="Adicionar usuário" :icon="Plus" confirm-text="Adicionar" :loading="addingUser"
+      @close="showAddUser = false" @confirm="addUser">
       <div class="space-y-3">
         <p class="text-sm text-white/60 text-center">
           Digite o passaporte do usuário que terá acesso individual a esta
           porta.
         </p>
-        <Input
-          v-model="passport"
-          label="Passaporte (ID)"
-          number
-          @keydown.enter.prevent="addUser"
-        />
+        <Input v-model="passport" label="Passaporte (ID)" number @keydown.enter.prevent="addUser" />
       </div>
     </Dialog>
     <Toasts />
