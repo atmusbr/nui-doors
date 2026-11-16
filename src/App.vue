@@ -194,19 +194,13 @@ async function save() {
       "SaveDoor",
       JSON.parse(JSON.stringify(form)),
     );
-    if (!response?.Success)
-      return notify({
-        type: "vermelho",
-        title: "Atenção",
-        text: response?.Message || "Não foi possível salvar.",
-      });
+    if (!response) return;
 
-    const index = doors.value.findIndex((door) => door.Id === response.Door.Id);
-    if (index >= 0) doors.value.splice(index, 1, response.Door);
-    else doors.value.push(response.Door);
+    const index = doors.value.findIndex((door) => door.Id === response.Id);
+    if (index >= 0) doors.value.splice(index, 1, response);
+    else doors.value.push(response);
     doors.value.sort((a, b) => a.Id - b.Id);
-    setForm(response.Door);
-    notify({ type: "verde", title: "Tudo certo", text: response.Message });
+    setForm(response);
   } finally {
     saving.value = false;
   }
@@ -334,6 +328,11 @@ onMounted(() =>
     groups: { variable: "groups", default: {} },
   }),
 );
+
+useNuiEvent("Notify", (payload) => {
+  const { Title, Message, Type } = payload ?? {};
+  if (Message) notify({ type: Type, title: Title, text: Message });
+});
 </script>
 
 <template>

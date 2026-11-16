@@ -5,6 +5,18 @@
 import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
+
+  const notifyResult = (success, message, result = success) => {
+    if (message) {
+      window.postMessage({
+        Action: "Notify",
+        Payload: { Title: success ? "Sucesso" : "Atenção", Message: message, Type: success ? "verde" : "amarelo" },
+      }, "*");
+    }
+
+    return result;
+  };
+
   const RESOURCE = "doors";
   const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
   const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-blur.jpg";
@@ -246,11 +258,7 @@ if (import.meta.env.DEV && isBrowser()) {
       if (index >= 0) doors.splice(index, 1, saved);
       else doors.push(saved);
       doors.sort((a, b) => a.Id - b.Id);
-      return {
-        Success: true,
-        Message: "Porta salva no ambiente mock.",
-        Door: clone(saved),
-      };
+      return notifyResult(true, "Porta salva no ambiente mock.", clone(saved));
     },
     DeleteDoor: ({ Id }) => {
       doors = doors.filter((door) => door.Id !== Id);
