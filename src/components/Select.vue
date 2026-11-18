@@ -10,7 +10,6 @@ import {
   nextTick,
 } from "vue";
 import { useWindowSize, useElementBounding, useDebounceFn } from "@vueuse/core";
-import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import Container from "./Container.vue";
 import Spinner from "@icons/Spinner.vue";
@@ -32,7 +31,6 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:modelValue"]);
 
-const settings = useSettingsStore();
 const inputSearch = useTemplateRef("inputSearch");
 const loading = ref(false);
 const items = ref(props.options || []);
@@ -228,21 +226,16 @@ const debouncedSearch = useDebounceFn(async (value) => {
     loading.value = false;
     return;
   }
-  let result = [];
-  result = props.search
-    ? await props.search(value, ...props.params)
-    : await settings.searchUser(value);
+  const result = await props.search(value, ...props.params);
   items.value = result;
   loading.value = false;
 }, 250);
 
 watch(query, (value) => {
-  if (!(!props.search && props.options && props.options.length !== 0))
-    debouncedSearch(value);
+  if (props.search) debouncedSearch(value);
 });
 
-const useAsyncItems = () =>
-  props.search || !props.options || props.options.length === 0;
+const useAsyncItems = () => Boolean(props.search);
 
 const removeItem = (index, e) => {
   if (e) {
